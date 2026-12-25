@@ -1,30 +1,57 @@
-# BanglaCaption — captions that sell
+# BanglaCaption
 
-Bangla sales-caption generator for Facebook sellers: product in → 3 ready
-captions with discount math, hashtags and CTA out. Built to demo to real
-sellers at ৳299/mo.
+Writes Bangla sales captions for Facebook sellers. Enter a product and get ready-to-post captions with the discount, hashtags and a call to action.
 
-## Run it
+## Features
+
+- Three tones: casual, formal and urgent
+- Five categories: fashion, food, beauty, electronics and other
+- Discount worked out from the old and new price
+- One-click copy, history and delete
+
+## Getting started
+
+You need Node.js 20.9 or newer.
 
 ```bash
+git clone https://github.com/0xzahed/banglacaption.git
+cd banglacaption
 npm install
-cp .env.example .env   # optional — MongoDB persistence
-npm run dev            # http://localhost:3000
+npm run dev
 ```
 
-Without `MONGODB_URI` captions live in `.data/` (gitignored file store).
+Open http://localhost:3000 and use the demo data button to fill the dashboard.
 
-## Features (built feature-by-feature)
+## Configuration
 
-- **F1** — rule-based Bangla caption engine (3 tones × 5 categories) +
-  provider interface (template live, OpenAI stub) + generate/history API
-- **F2** — generator dashboard (one-click copy, history, delete) + demo seed
-- **F3** — verified build + live tests (discount math, validation, delete)
+Everything is optional. To change a setting, create a `.env.local` file in the project root:
 
-## Notes
+```bash
+MONGODB_URI=mongodb://localhost:27017/banglacaption
+```
 
-- `cacheComponents: false` + `dynamic = "force-dynamic"` so every number is live.
+Without `MONGODB_URI` the app saves to a local file in `.data/`, which is git-ignored.
 
-## Stack
+## API
 
-Next.js 16 · React 19 · TypeScript · Tailwind v4 · Mongoose (optional)
+| Route | Methods | Purpose |
+|---|---|---|
+| `/api/captions` | GET, POST, DELETE | Caption history, generate (1 to 5 captions) and delete |
+| `/api/seed` | POST | Add demo data |
+
+## Project structure
+
+```text
+app/       dashboard page and API routes
+lib/       business rules, storage and database connection
+models/    Mongoose schemas
+```
+
+## Good to know
+
+- There is no login yet. Add authentication before putting real customer data in it or hosting it publicly.
+- Captions come from built-in templates, not from an AI model. `lib/captions.ts` has a placeholder where an AI provider can be added.
+
+## Built with
+
+Next.js 16, React 19, TypeScript, Tailwind CSS 4 and Mongoose.
